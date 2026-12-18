@@ -285,9 +285,11 @@ img { display: block; max-width: 100%; height: auto; }
 .account-bar strong { color: var(--text); font-weight: 600; }
 @media (prefers-reduced-motion: no-preference) {
   .runner { animation: run-ltr var(--dur-sync) var(--ease-in-out) infinite; }
-  .track--rtl .runner { animation-name: run-rtl; animation-delay: calc(var(--dur-sync) / 2); }
-  .hub-row--fit .dot { animation: ping var(--dur-sync) var(--ease-out) infinite; }
-  .hub-row--study .dot { animation: ping var(--dur-sync) var(--ease-out) calc(var(--dur-sync) / 2) infinite; }
+  /* LimeLog runs half a loop behind StudyDesk. A negative delay starts it mid-cycle, so nothing sits still on load. */
+  .track--rtl .runner { animation-name: run-rtl; animation-delay: calc(var(--dur-sync) / -2); }
+  /* Each row lights as its own packet lands: StudyDesk -> Studies, LimeLog -> Fitness. */
+  .hub-row--study .dot { animation: ping var(--dur-sync) var(--ease-out) infinite; }
+  .hub-row--fit .dot { animation: ping var(--dur-sync) var(--ease-out) calc(var(--dur-sync) / -2) infinite; }
 }
 @keyframes run-ltr { 0% { transform: translateX(-100%); opacity: 0; } 8% { opacity: 1; } 42% { transform: translateX(0); opacity: 1; } 48%, 100% { transform: translateX(0); opacity: 0; } }
 @keyframes run-rtl { 0% { transform: translateX(100%); opacity: 0; } 8% { opacity: 1; } 42% { transform: translateX(0); opacity: 1; } 48%, 100% { transform: translateX(0); opacity: 0; } }
