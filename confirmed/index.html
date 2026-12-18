@@ -1,100 +1,26 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex" />
-  <title>Account confirmed — Limecore</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #0A0A0A; --surface: #111111; --border: #1A1A1A;
-      --accent: #A3E635; --danger: #f87171;
-      --text: #F5F5F5; --muted: #737373;
-      --fdisplay: 'Oxanium', sans-serif; --fmono: 'Space Mono', monospace;
-    }
-    body {
-      background: var(--bg); color: var(--text); font-family: var(--fdisplay);
-      min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      padding: 32px 20px; -webkit-font-smoothing: antialiased;
-    }
-    .wrap { width: 100%; max-width: 460px; }
-    .wordmark {
-      font-weight: 800; font-size: 17px; letter-spacing: 0.02em;
-      text-transform: uppercase; margin-bottom: 14px;
-    }
-    .wordmark span { color: var(--accent); }
-    .rule {
-      height: 1px; margin-bottom: 36px;
-      background: linear-gradient(90deg, rgba(163,230,53,0.9), rgba(163,230,53,0.15) 60%, rgba(163,230,53,0));
-    }
-    .card { background: var(--surface); border: 1px solid var(--border); padding: 38px 34px 34px; }
-    .label {
-      font-family: var(--fmono); font-size: 10px; font-weight: 700;
-      letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent);
-      margin-bottom: 18px;
-    }
-    .label.bad { color: var(--danger); }
-    h1 {
-      font-weight: 800; font-size: 27px; letter-spacing: -0.02em;
-      text-transform: uppercase; line-height: 1.18; margin-bottom: 14px;
-    }
-    p {
-      font-family: var(--fmono); font-size: 13px; line-height: 1.7;
-      color: var(--muted); margin-bottom: 26px;
-    }
-    /* The 3px lime bar from the project cards on the index page. */
-    .next {
-      border-left: 3px solid var(--accent); background: var(--bg);
-      border-top: 1px solid var(--border); border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 18px;
-    }
-    .next-label {
-      font-family: var(--fmono); font-size: 9px; font-weight: 700;
-      letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .next-text { font-family: var(--fmono); font-size: 13px; color: var(--text); }
-    footer { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--border); }
-    footer p {
-      font-family: var(--fmono); font-size: 10px; letter-spacing: 0.2em;
-      text-transform: uppercase; color: #5A5A5A; margin: 0 0 5px;
-    }
-    footer a { color: #5A5A5A; text-decoration: none; }
-    footer .apps { color: #3A3A3A; }
-  </style>
-  <script defer src="/_vercel/insights/script.js"></script>
-  <script>
-    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/speed-insights/script.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account confirmed — Limecore</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#090b08">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/oxanium-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
-  <div class="wrap">
-    <div class="wordmark">Lime<span>core</span></div>
-    <div class="rule"></div>
-
-    <div class="card">
-      <p class="label" id="label">Account confirmed</p>
-      <h1 id="title">You're all set</h1>
-      <p id="body">Your email address is confirmed. Head back to the app and sign in — that's the last step.</p>
-      <div class="next">
-        <div class="next-label" id="next-label">Next</div>
-        <div class="next-text" id="next-text">Open StudyDesk, LimeLog or Nexus Command Center and sign in.</div>
-      </div>
-    </div>
-
-    <footer>
-      <p><a href="https://limecore.dev">limecore.dev</a></p>
-      <p class="apps">NCC &middot; LimeLog &middot; StudyDesk</p>
-    </footer>
-  </div>
-
-  <script>
+<div class="site">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header"><div class="container"><a class="wordmark" href="/" aria-label="Limecore home">Lime<span>core</span></a><nav class="nav" aria-label="Main"><a href="/studydesk">StudyDesk</a><a href="/nexus">Nexus</a><a href="/limelog">LimeLog</a><a href="/blog/">Blog</a><a class="nav-gh" href="https://github.com/Limecore-Studio">GitHub</a></nav><details class="menu"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg> Menu</summary><nav class="menu-panel" aria-label="Main, compact"><a href="/studydesk">StudyDesk</a><a href="/nexus">Nexus</a><a href="/limelog">LimeLog</a><a href="/blog/">Blog</a><a href="https://github.com/Limecore-Studio">GitHub</a></nav></details></div></header>
+<main id="main" class="notice-page"><div class="container"><div class="notice"><p class="eyebrow" id="label">Account confirmed</p><h1 class="h1" id="title">You're all set</h1><p class="lead" id="body">Your email address is confirmed. Head back to the app and sign in — that's the last step.</p><div class="callout"><p class="eyebrow" id="next-label">Next</p><p id="next-text">Open StudyDesk, LimeLog or Nexus Command Center and sign in.</p></div></div></div></main>
+<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="wordmark" href="/" aria-label="Limecore home">Lime<span>core</span></a><p class="small footer-line">Free, open-source apps from a one-person studio in Helsinki.</p></div><div><h2>Apps</h2><ul><li><a href="/studydesk">StudyDesk</a></li><li><a href="/nexus">Nexus Command Center</a></li><li><a href="/limelog">LimeLog</a></li></ul></div><div><h2>Studio</h2><ul><li><a href="/blog/">Blog</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div><div><h2>Community</h2><ul><li><a href="https://github.com/Limecore-Studio">GitHub</a></li><li><a href="https://discord.gg/g8VuB4yXHY">Discord</a></li><li><a href="https://ko-fi.com/limecorestudio">Ko-fi</a></li></ul></div></div><div class="legal small"><span>© 2026 Limecore · Helsinki, Finland</span><span>No ads or trackers in the apps. Open source.</span></div></div></footer>
+</div>
+<script>
     // Supabase verifies the token server-side BEFORE redirecting here, so simply
     // arriving means it worked. Failures arrive as fragment params instead
     // (#error=access_denied&error_code=otp_expired&error_description=...), which
@@ -163,16 +89,7 @@
       }
     })();
   </script>
-
-  <!-- Ko-fi floating support button -->
-  <script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
-  <script>
-    kofiWidgetOverlay.draw('limecorestudio', {
-      'type': 'floating-chat',
-      'floating-chat.donateButton.text': 'Support me',
-      'floating-chat.donateButton.background-color': '#f45d22',
-      'floating-chat.donateButton.text-color': '#fff'
-    });
-  </script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
