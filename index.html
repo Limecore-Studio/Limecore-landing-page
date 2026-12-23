@@ -1,1238 +1,200 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Mark JS available before paint so scroll-reveal hides content only when it can reveal it -->
-  <script>document.documentElement.classList.add('js');</script>
-  <title>Limecore — A personal OS suite, built in high school</title>
-  <meta name="description" content="A one-person studio in Helsinki. Three Android apps — Nexus Command Center, LimeLog, StudyDesk — that sync to each other over Supabase Realtime. Local-first, open source, no subscription." />
-  <link rel="canonical" href="https://limecore.dev/" />
-  <meta property="og:site_name" content="Limecore" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://limecore.dev/" />
-  <meta property="og:title" content="Limecore — A personal OS suite, built in high school" />
-  <meta property="og:description" content="A one-person studio in Helsinki. Three Android apps — Nexus Command Center, LimeLog, StudyDesk — that sync to each other over Supabase Realtime. Local-first, open source, no subscription." />
-  <meta property="og:image" content="https://limecore.dev/og-home.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Limecore — a personal OS suite, built in high school" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Limecore — A personal OS suite, built in high school" />
-  <meta name="twitter:description" content="A one-person studio in Helsinki. Three Android apps — Nexus Command Center, LimeLog, StudyDesk — that sync to each other over Supabase Realtime. Local-first, open source, no subscription." />
-  <meta name="twitter:image" content="https://limecore.dev/og-home.png" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Limecore",
-    "url": "https://limecore.dev/",
-    "sameAs": [
-      "https://github.com/Limekana",
-      "https://discord.gg/g8VuB4yXHY"
-    ],
-    "founder": {
-      "@type": "Person",
-      "name": "Emil Hongisto"
-    }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "itemListElement": [
-      {
-        "@type": "SoftwareApplication",
-        "position": 1,
-        "name": "StudyDesk",
-        "url": "https://studydesk.limecore.dev/",
-        "applicationCategory": "EducationApplication",
-        "operatingSystem": "Android",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-      },
-      {
-        "@type": "SoftwareApplication",
-        "position": 2,
-        "name": "Nexus Command Center",
-        "url": "https://nexus.limecore.dev/",
-        "applicationCategory": "LifestyleApplication",
-        "operatingSystem": "Android",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-      },
-      {
-        "@type": "SoftwareApplication",
-        "position": 3,
-        "name": "LimeLog",
-        "url": "https://f-droid.org/packages/com.limecore.workouttracker/",
-        "applicationCategory": "HealthApplication",
-        "operatingSystem": "Android",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-      },
-      {
-        "@type": "SoftwareApplication",
-        "position": 4,
-        "name": "Recall",
-        "url": "https://recall.limecore.dev/",
-        "applicationCategory": "EducationApplication",
-        "operatingSystem": "Web",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-      }
-    ]
-  }
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <script>
-    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/speed-insights/script.js"></script>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg:      #0A0A0A;
-      --surface: #111111;
-      --border:  #1A1A1A;
-      --accent:  #A3E635;
-      --text:    #F5F5F5;
-      --muted:   #737373;
-      --fdisplay: 'Oxanium', sans-serif;
-      --fmono:    'Space Mono', monospace;
-    }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--fdisplay);
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-    /* PHASE 3a — dot grid. Replaces the previous full-page line grid: masked so it
-       fades out below the fold and reads as atmosphere rather than a wireframe. */
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background-image: radial-gradient(circle at 1px 1px, #1A1A1A 1px, transparent 0);
-      background-size: 32px 32px;
-      -webkit-mask-image: radial-gradient(ellipse 120% 80% at 50% 0%, #000 30%, transparent 75%);
-      mask-image: radial-gradient(ellipse 120% 80% at 50% 0%, #000 30%, transparent 75%);
-      pointer-events: none; z-index: 0;
-    }
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 20px 48px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(10,10,10,0.92);
-      backdrop-filter: blur(12px);
-    }
-    .nav-logo {
-      font-family: var(--fdisplay); font-weight: 800; font-size: 1rem;
-      letter-spacing: 0.25em; text-transform: uppercase;
-      color: var(--accent); cursor: pointer; background: none; border: none;
-    }
-    .nav-links { display: flex; gap: 32px; list-style: none; }
-    .nav-links a {
-      font-family: var(--fmono); font-size: 0.7rem; letter-spacing: 0.15em;
-      text-transform: uppercase; color: var(--muted); text-decoration: none;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--accent); }
-
-    /* HERO */
-    #hero {
-      position: relative; min-height: 100vh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 120px 48px 80px; text-align: center; z-index: 1; overflow: hidden;
-    }
-    #hero::before, #hero::after {
-      content: ''; position: absolute; width: 80px; height: 80px;
-      border-color: var(--border); border-style: solid;
-    }
-    #hero::before { top: 120px; left: 48px; border-width: 1px 0 0 1px; }
-    #hero::after  { bottom: 80px; right: 48px; border-width: 0 1px 1px 0; }
-
-    /* PHASE 3b — the one lime wash on the page. Exactly one; a second turns the
-       aesthetic from industrial to consumer-SaaS. */
-    .depth-glow {
-      position: absolute;
-      top: -20%; left: 50%;
-      width: min(1100px, 140vw);
-      aspect-ratio: 1;
-      transform: translateX(-50%);
-      pointer-events: none;
-      z-index: 0;
-      background: radial-gradient(circle,
-        rgba(163,230,53,.04) 0%,
-        rgba(163,230,53,.015) 35%,
-        transparent 70%);
-    }
-    #hero > *:not(.depth-glow) { position: relative; z-index: 1; }
-    /* Hero paints immediately — no entrance animation (LCP, Phase 2 spec) */
-    .hero-eyebrow {
-      font-family: var(--fmono); font-size: 0.65rem; letter-spacing: 0.3em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 36px;
-    }
-    .hero-logo-wrap {
-      margin-bottom: 40px;
-    }
-    .hero-wordmark {
-      font-family: var(--fdisplay); font-weight: 800;
-      font-size: clamp(3.5rem, 10vw, 8rem); letter-spacing: -0.02em;
-      line-height: 0.9; text-transform: uppercase; margin-bottom: 24px;
-    }
-    .hero-wordmark span { color: var(--accent); }
-    .hero-tagline {
-      font-family: var(--fdisplay); font-weight: 400;
-      font-size: clamp(1rem, 2.2vw, 1.25rem);
-      color: var(--text); letter-spacing: 0; margin-bottom: 14px;
-    }
-    .hero-subline {
-      font-family: var(--fmono); font-size: clamp(0.7rem, 1.4vw, 0.82rem);
-      color: var(--muted); letter-spacing: 0.04em; line-height: 1.7;
-      max-width: 620px; margin: 0 auto 52px;
-    }
-    .hero-actions {
-      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
-    }
-    .scanline {
-      position: absolute; top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      opacity: 0.3; animation: scan 5s linear infinite; pointer-events: none;
-    }
-    @keyframes scan {
-      0%   { top:  0%; opacity: 0; }
-      5%   { opacity: 0.3; }
-      95%  { opacity: 0.3; }
-      100% { top: 100%; opacity: 0; }
-    }
-    .btn {
-      font-family: var(--fmono); font-size: 0.7rem; font-weight: 700;
-      letter-spacing: 0.15em; text-transform: uppercase;
-      padding: 14px 28px; border: 1px solid; cursor: pointer;
-      text-decoration: none; transition: all 0.2s; display: inline-block;
-    }
-    .btn-primary { background: var(--accent); color: #0A0A0A; border-color: var(--accent); }
-    .btn-primary:hover { background: transparent; color: var(--accent); }
-    .btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
-    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-
-    /* SECTIONS */
-    section { position: relative; z-index: 1; padding: 120px 48px; }
-    .section-inner { max-width: 1100px; margin: 0 auto; }
-    .section-header { display: flex; align-items: center; gap: 20px; margin-bottom: 56px; }
-    .section-label { font-family: var(--fmono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.2em; }
-    .section-title { font-family: var(--fdisplay); font-weight: 800; font-size: clamp(1.8rem, 4vw, 2.8rem); letter-spacing: -0.02em; text-transform: uppercase; }
-    .section-line { flex: 1; height: 1px; background: var(--border); }
-
-    /* PROJECT CARDS */
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; background: var(--border); }
-    .project-card { background: var(--bg); padding: 36px 32px; text-decoration: none; color: inherit; transition: background 0.2s; display: flex; flex-direction: column; gap: 14px; position: relative; overflow: hidden; }
-    .project-card::before {
-      content: ''; position: absolute; top: 0; left: 0;
-      width: 3px; height: 0; background: var(--accent); transition: height 0.3s ease;
-    }
-    .project-card:hover::before { height: 100%; }
-    .project-card:hover { background: var(--surface); }
-    .project-num { font-family: var(--fmono); font-size: 0.6rem; color: var(--accent); opacity: 0.55; letter-spacing: 0.2em; }
-    .project-name { font-family: var(--fdisplay); font-weight: 700; font-size: 1.4rem; letter-spacing: -0.01em; text-transform: uppercase; }
-    .project-desc { font-family: var(--fmono); font-size: 0.72rem; color: var(--muted); line-height: 1.75; flex: 1; }
-    .project-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; border-top: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
-    .status-badge { font-family: var(--fmono); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 5px 12px; border: 1px solid; white-space: nowrap; }
-    .status-badge.live     { color: var(--accent); border-color: var(--accent); }
-    .status-badge.personal { color: var(--muted);  border-color: var(--border); }
-    .status-badge.ice      { color: #7da8f0; border-color: #3b5fc0; }
-    .status-badge.wip      { color: #f59e0b; border-color: #d97706; }
-    .status-badge.paused   { color: #737373; border-color: #404040; }
-    .status-badge.local    { color: var(--accent); border-color: rgba(163,230,53,0.4); }
-    .project-link { font-family: var(--fmono); font-size: 0.62rem; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s; text-decoration: none; }
-    .project-card:hover .project-link { color: var(--accent); }
-    .card-links { display: flex; gap: 14px; align-items: center; }
-    .project-link.fdroid { color: var(--accent); }
-    .project-link.fdroid:hover { opacity: 0.7; }
-    .project-link.web { color: var(--accent); }
-    .project-link.web:hover { opacity: 0.7; }
-
-    /* TECH CHIPS */
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      font-family: var(--fmono); font-size: 0.56rem; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--muted);
-      border: 1px solid var(--border); padding: 4px 9px;
-      transition: border-color 0.25s, color 0.25s;
-    }
-    .project-card:hover .chip,
-    .project-featured:hover .chip { border-color: rgba(163,230,53,0.32); color: #c9d8a3; }
-
-    /* IN-CARD SCREEN STRIP (LimeLog, StudyDesk) */
-    .card-screens {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-      margin: -36px -32px 8px -32px;
-      padding: 20px 18px 14px;
-      background: linear-gradient(180deg, #0f0f0f 0%, #080808 100%);
-      border-bottom: 1px solid var(--border);
-      position: relative;
-    }
-
-    /* FEATURED PROJECT (Nexus) */
-    .featured-wrap {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      margin-bottom: 24px;
-      position: relative;
-    }
-    .featured-wrap::after {
-      content: ''; position: absolute; top: -1px; left: -1px;
-      width: 28px; height: 28px;
-      border-top: 1px solid var(--accent); border-left: 1px solid var(--accent);
-      opacity: 0.55; pointer-events: none;
-    }
-    .project-featured {
-      display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px;
-      padding: 48px 44px 40px; position: relative; overflow: hidden;
-      text-decoration: none; color: inherit;
-      transition: background 0.25s;
-    }
-    .project-featured::before {
-      content: ''; position: absolute; top: 0; left: 0;
-      width: 3px; height: 0; background: var(--accent); transition: height 0.4s ease;
-    }
-    .project-featured:hover { background: var(--surface); }
-    .project-featured:hover::before { height: 100%; }
-    .featured-content { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-    .featured-meta { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .featured-title {
-      font-family: var(--fdisplay); font-weight: 700;
-      font-size: clamp(1.7rem, 3.2vw, 2.2rem);
-      letter-spacing: -0.01em; text-transform: uppercase; line-height: 1.05;
-    }
-    .featured-tagline {
-      font-family: var(--fdisplay); font-weight: 400;
-      font-size: clamp(0.95rem, 1.6vw, 1.05rem);
-      color: var(--text); line-height: 1.55;
-    }
-    .featured-blurb {
-      font-family: var(--fmono); font-size: 0.72rem;
-      color: var(--muted); line-height: 1.85;
-    }
-    .featured-footer {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-top: 22px; margin-top: 8px;
-      border-top: 1px solid var(--border); flex-wrap: wrap; gap: 12px;
-    }
-
-    /* MAIN SCREENS (2 large phones, right column) */
-    .featured-screens-main {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start;
-    }
-    /* PHASE 4 — screenshot presentation. Thin hard bezel, square corners:
-       a frame in the site's own geometry, not a photoreal phone mockup. */
-    .screen-item {
-      display: flex; flex-direction: column; gap: 10px;
-      flex: 1; min-width: 0;
-    }
-    .screen-frame {
-      position: relative;
-      background: #111;
-      border: 1px solid #242424;
-      padding: 6px;
-      box-shadow: 0 24px 48px -24px rgba(0,0,0,.9);
-      transition: transform .3s cubic-bezier(.16,1,.3,1), border-color .3s ease;
-    }
-    .screen-frame img { display: block; width: 100%; height: auto; }
-    .screen-frame::before {
-      content: '';
-      position: absolute; left: 0; top: 0; bottom: 0;
-      width: 2px; background: var(--accent);
-      opacity: 0; transition: opacity .3s ease;
-      z-index: 2;
-    }
-    .screen-frame:hover { transform: translateY(-4px); border-color: #3A3A3A; }
-    .screen-frame:hover::before { opacity: 1; }
-    .screen-caption {
-      font-family: var(--fmono); font-size: 10px; letter-spacing: .18em;
-      text-transform: uppercase; color: #5A5A5A;
-      text-align: center;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .screen-frame, .screen-frame::before { transition: none; }
-      .screen-frame:hover { transform: none; }
-    }
-
-    /* THUMBNAIL STRIP (3 smaller phones, below featured row) */
-    .featured-thumbs {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 180px));
-      justify-content: center; gap: 14px;
-      padding: 24px 44px 36px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* SUITE SECTION (02 /) */
-    .suite-headline { font-family: var(--fdisplay); font-weight: 700; font-size: clamp(1.4rem, 2.8vw, 1.9rem); letter-spacing: -0.01em; line-height: 1.2; margin-bottom: 40px; max-width: 720px; }
-    .suite-headline strong { color: var(--accent); font-weight: 700; }
-    .suite-copy { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
-    .suite-copy p { font-family: var(--fmono); font-size: 0.75rem; color: var(--muted); line-height: 1.95; margin-bottom: 0; }
-    .suite-copy strong { color: var(--text); font-weight: 700; }
-
-    /* DATA GRAPH (Phase 1) */
-    .datagraph-panel {
-      border: 1px solid var(--border); background: var(--bg);
-      padding: 28px 32px 24px; position: relative;
-    }
-    .datagraph-panel::after {
-      content: ''; position: absolute; top: -1px; right: -1px;
-      width: 22px; height: 22px;
-      border-top: 1px solid var(--accent); border-right: 1px solid var(--accent);
-      opacity: 0.45; pointer-events: none;
-    }
-    .datagraph-eyebrow {
-      font-family: var(--fmono); font-size: 0.6rem; letter-spacing: 0.22em;
-      text-transform: uppercase; color: var(--accent);
-      margin-bottom: 20px;
-    }
-    .datagraph svg { width: 100%; height: auto; display: block; }
-    .datagraph .dg-mobile { display: none; }
-
-    /* Pulses hidden entirely under reduced motion; static graph still reads */
-    @media (prefers-reduced-motion: reduce) {
-      .dg-pulses { display: none; }
-    }
-
-    @media (max-width: 700px) {
-      .datagraph .dg-desktop { display: none; }
-      .datagraph .dg-mobile { display: block; }
-    }
-
-    /* HOW I BUILD SECTION (03 /) */
-    .build-layout { display: grid; grid-template-columns: 200px 1fr; gap: 80px; }
-    .build-sidebar { display: flex; flex-direction: column; gap: 20px; }
-    .build-tag { font-family: var(--fmono); font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); padding-left: 14px; border-left: 2px solid var(--accent); }
-    .build-tag-muted { color: var(--muted); border-left-color: var(--border); }
-    .build-copy p { font-family: var(--fmono); font-size: 0.78rem; color: var(--muted); line-height: 1.95; margin-bottom: 18px; }
-    .build-copy p:last-child { margin-bottom: 0; }
-    .build-copy strong { color: var(--text); font-weight: 700; }
-    .build-link {
-      display: inline-flex; align-items: center; gap: 8px;
-      margin-top: 12px;
-      font-family: var(--fmono); font-size: 0.7rem; letter-spacing: 0.15em;
-      text-transform: uppercase; color: var(--muted); text-decoration: none;
-      border: 1px solid var(--border); padding: 10px 16px;
-      transition: all 0.2s;
-    }
-    .build-link:hover { border-color: var(--accent); color: var(--accent); }
-    .build-link-note { font-family: var(--fmono); font-size: 0.6rem; color: var(--muted); margin-left: 12px; opacity: 0.6; }
-
-    /* SIDE EXPERIMENTS RAIL (Krata) */
-    /* OUTSIDE THE SUITE (standalone apps, foldable) */
-    .app-fold { margin-top: 48px; }
-    .app-fold-summary { cursor: pointer; list-style: none; padding: 8px 0; }  /* ~30px tap target */
-    .app-fold-summary::-webkit-details-marker { display: none; }
-    .app-fold-toggle { font-family: var(--fmono); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); white-space: nowrap; transition: color 0.2s; }
-    .app-fold-toggle::before { content: '− Hide'; }
-    .app-fold:not([open]) .app-fold-toggle::before { content: '+ Show'; }
-    .app-fold-summary:hover .app-fold-toggle,
-    .app-fold-summary:hover .side-rail-label { color: var(--accent); }
-    .app-fold-summary:focus-visible { outline: 1px solid var(--accent); outline-offset: 4px; }
-    /* auto-fill + transparent: one card stays card-width, and unused tracks don't paint as grey cells */
-    .projects-grid--standalone { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; background: transparent; }
-    .projects-grid--standalone .project-card { border: 1px solid var(--border); }
-    .side-rail { margin-top: 48px; }
-    .side-rail-header { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
-    .side-rail-label { font-family: var(--fmono); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
-    .side-rail-items { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); }
-    .side-item {
-      background: var(--bg); padding: 18px 24px;
-      display: grid; grid-template-columns: 60px 1fr auto;
-      align-items: center; gap: 20px;
-      transition: background 0.2s;
-    }
-    .side-item:hover { background: var(--surface); }
-    .side-num { font-family: var(--fmono); font-size: 0.55rem; color: var(--muted); opacity: 0.55; letter-spacing: 0.2em; }
-    .side-name { font-family: var(--fdisplay); font-weight: 700; font-size: 0.95rem; text-transform: uppercase; letter-spacing: -0.005em; }
-    .side-desc { font-family: var(--fmono); font-size: 0.68rem; color: var(--muted); line-height: 1.6; }
-    .side-status { font-family: var(--fmono); font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 4px 10px; border: 1px solid var(--border); color: var(--muted); }
-
-    /* ABOUT */
-    .about-layout { display: grid; grid-template-columns: 200px 1fr; gap: 80px; }
-    .about-sidebar { display: flex; flex-direction: column; gap: 40px; }
-    .about-stat-val { font-family: var(--fdisplay); font-weight: 800; font-size: 2rem; color: var(--accent); letter-spacing: -0.02em; }
-    .about-stat-label { font-family: var(--fmono); font-size: 0.6rem; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 6px; }
-    .about-text { font-family: var(--fmono); font-size: 0.8rem; color: var(--muted); line-height: 1.9; margin-bottom: 36px; }
-    .about-text strong { color: var(--text); }
-    .about-tags { display: flex; gap: 10px; flex-wrap: wrap; }
-    .tag { font-family: var(--fmono); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 6px 14px; border: 1px solid var(--border); color: var(--muted); }
-
-    /* FOOTER */
-    footer { position: relative; z-index: 1; border-top: 1px solid var(--border); padding: 32px 48px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-    .footer-logo { font-family: var(--fdisplay); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); }
-    .footer-meta { font-family: var(--fmono); font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; margin-left: auto; }
-    .footer-links { display: flex; gap: 10px 20px; align-items: center; flex-wrap: wrap; }
-    .footer-link { font-family: var(--fmono); font-size: 0.65rem; color: var(--muted); text-decoration: none; letter-spacing: 0.1em; transition: color 0.2s; }
-    .footer-link:hover { color: var(--accent); }
-    .footer-link-todo { opacity: 0.45; cursor: not-allowed; }
-
-    /* SCROLL REVEAL (Phase 2) — gated on .js so content is visible without JS.
-       Distance/duration exceed the spec's 16px/600ms caps deliberately: at those
-       values the reveal read as a pop rather than motion. Longer travel over a
-       longer, decelerating curve — and an earlier trigger — is what makes it
-       feel continuous with the scroll instead of spawning in. */
-    .js .reveal {
-      opacity: 0;
-      transform: translate3d(0, 28px, 0);
-      transition: opacity .9s cubic-bezier(.22,.61,.36,1),
-                  transform .9s cubic-bezier(.22,.61,.36,1);
-      will-change: opacity, transform;
-    }
-    .js .reveal.visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
-      will-change: auto;
-    }
-    .reveal-delay-1 { transition-delay: 90ms; }
-    .reveal-delay-2 { transition-delay: 180ms; }
-    .reveal-delay-3 { transition-delay: 270ms; }
-    @media (prefers-reduced-motion: reduce) {
-      .js .reveal { opacity: 1; transform: none; transition: none; will-change: auto; }
-    }
-
-    /* LIGHTBOX */
-    .zoomable { cursor: zoom-in; }
-    .lightbox {
-      position: fixed; inset: 0; z-index: 200;
-      background: rgba(5, 5, 5, 0.94);
-      backdrop-filter: blur(10px);
-      display: flex; align-items: center; justify-content: center;
-      padding: 56px 40px 40px;
-      opacity: 0; visibility: hidden;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
-      cursor: zoom-out;
-    }
-    .lightbox.open { opacity: 1; visibility: visible; }
-    .lightbox::before {
-      content: '';
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(163,230,53,0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(163,230,53,0.02) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events: none;
-    }
-    .lightbox-img {
-      max-width: 100%; max-height: 100%;
-      object-fit: contain;
-      border: 1px solid var(--border);
-      box-shadow: 0 0 80px -20px rgba(163,230,53,0.35);
-      transform: scale(0.96);
-      transition: transform 0.3s ease;
-      cursor: zoom-out;
-    }
-    .lightbox.open .lightbox-img { transform: scale(1); }
-    .lightbox-caption {
-      position: absolute; bottom: 18px; left: 0; right: 0;
-      text-align: center;
-      font-family: var(--fmono); font-size: 0.62rem; letter-spacing: 0.22em;
-      text-transform: uppercase; color: var(--muted);
-      pointer-events: none;
-    }
-    .lightbox-close {
-      position: absolute; top: 20px; right: 24px;
-      width: 40px; height: 40px;
-      background: transparent; border: 1px solid var(--border);
-      color: var(--muted); cursor: pointer;
-      font-family: var(--fdisplay); font-size: 1.4rem; line-height: 1;
-      display: flex; align-items: center; justify-content: center;
-      transition: all 0.2s;
-    }
-    .lightbox-close:hover { border-color: var(--accent); color: var(--accent); }
-
-    @media (max-width: 960px) {
-      .project-featured { grid-template-columns: 1fr; padding: 36px 28px; gap: 32px; }
-      .featured-screens-main { gap: 12px; }
-      .featured-thumbs { padding: 20px 28px 28px; }
-      .suite-copy { grid-template-columns: 1fr 1fr; gap: 28px 40px; }
-      .build-layout { grid-template-columns: 1fr; gap: 32px; }
-    }
-    @media (max-width: 768px) {
-      nav { padding: 16px 24px; }
-      .nav-links { display: none; }
-      section { padding: 80px 24px; }
-      .about-layout { grid-template-columns: 1fr; gap: 48px; }
-      .suite-copy { grid-template-columns: 1fr; gap: 22px; }
-      .datagraph-panel { padding: 22px 18px 18px; }
-      .side-item { grid-template-columns: 1fr; gap: 8px; padding: 16px 18px; }
-      .side-num { font-size: 0.5rem; }
-      footer { padding: 24px; flex-wrap: wrap; }
-      .footer-meta { margin-left: 0; width: 100%; order: 99; }
-      .lightbox { padding: 48px 16px 24px; }
-
-      /* PHASE 4 — screenshot rails. Snap-scrolling sideways with an edge fade so
-         it is visually obvious there is more content off-screen. */
-      .card-screens,
-      .featured-screens-main,
-      .featured-thumbs {
-        display: flex;
-        grid-template-columns: none;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent 100%);
-        mask-image: linear-gradient(90deg, #000 82%, transparent 100%);
-      }
-      .card-screens::-webkit-scrollbar,
-      .featured-screens-main::-webkit-scrollbar,
-      .featured-thumbs::-webkit-scrollbar { display: none; }
-      .card-screens .screen-item,
-      .featured-screens-main .screen-item,
-      .featured-thumbs .screen-item {
-        flex: 0 0 58%;
-        scroll-snap-align: start;
-      }
-      .featured-thumbs { padding: 20px 24px 26px; }
-      /* Hover lift is meaningless on touch and fights the scroll */
-      .screen-frame:hover { transform: none; }
-    }
-    ::selection { background: var(--accent); color: #0A0A0A; }
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--border); }
-    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
-  </style>
-  <script defer src="/_vercel/insights/script.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Limecore: free apps for students, from a one-person studio</title>
+<meta name="description" content="StudyDesk, Nexus Command Center and LimeLog: free, open-source apps that plan your studies, log your training and run your week. Made in Helsinki.">
+<link rel="canonical" href="https://limecore.dev/">
+<meta name="theme-color" content="#090b08">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Limecore">
+<meta property="og:title" content="Limecore: free apps for students, from a one-person studio">
+<meta property="og:description" content="StudyDesk, Nexus Command Center and LimeLog: free, open-source apps that plan your studies, log your training and run your week. Made in Helsinki.">
+<meta property="og:url" content="https://limecore.dev/">
+<meta property="og:image" content="https://limecore.dev/og/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Limecore: free apps for students. StudyDesk, Nexus Command Center and LimeLog.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@l1m3core">
+<meta name="twitter:image" content="https://limecore.dev/og/og-home.png">
+<meta name="twitter:image:alt" content="Limecore: free apps for students. StudyDesk, Nexus Command Center and LimeLog.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/oxanium-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
+<div class="site">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header"><div class="container"><a class="wordmark" href="/" aria-label="Limecore home">Lime<span>core</span></a><nav class="nav" aria-label="Main"><a href="/studydesk">StudyDesk</a><a href="/nexus">Nexus</a><a href="/limelog">LimeLog</a><a href="/blog/">Blog</a><a class="nav-gh" href="https://github.com/Limecore-Studio">GitHub</a></nav><details class="menu"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg> Menu</summary><nav class="menu-panel" aria-label="Main, compact"><a href="/studydesk">StudyDesk</a><a href="/nexus">Nexus</a><a href="/limelog">LimeLog</a><a href="/blog/">Blog</a><a href="https://github.com/Limecore-Studio">GitHub</a></nav></details></div></header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+<div class="container hero-grid">
+<div class="hero-copy">
+<h1 class="h1" id="hero-title">Free apps for students: plan your studies, log your training, run your week.</h1>
+<p class="studio">Free, open-source apps from a one-person studio in Helsinki.</p>
+<div class="btn-row">
+<a class="btn" href="https://studydesk.limecore.dev">Open StudyDesk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+<a class="btn-quiet" href="#apps">All apps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div>
+<p class="hint">Runs in your browser, no install. Also on Android, Windows and Linux.</p>
+</div>
+<div class="hero-media hero-media--desktop-only">
+<figure class="shot shot--paper"><img src="/assets/img/sd-next-up-desktop.webp" width="2000" height="1250" fetchpriority="high" alt="StudyDesk's Next Up screen: today's tasks such as reading Der Vorleser, this week's comparative essay, and later exams, each with a Start button."></figure>
+</div>
+<div class="hero-phone">
+<figure class="shot shot--phone"><img src="/assets/img/sd-next-up-phone.webp" width="900" height="2000" alt="StudyDesk's Next Up screen: today's tasks such as reading Der Vorleser, this week's comparative essay, and later exams, each with a Start button."></figure>
+</div>
+</div>
+</section>
 
-  <nav>
-    <button class="nav-logo" onclick="go(null,'hero')">Limecore</button>
-    <ul class="nav-links">
-      <li><a href="#projects" onclick="go(event,'projects')">Projects</a></li>
-      <li><a href="#suite"    onclick="go(event,'suite')">The Suite</a></li>
-      <li><a href="#build"    onclick="go(event,'build')">How I build</a></li>
-      <li><a href="#about"    onclick="go(event,'about')">About</a></li>
-      <li><a href="/blog/">Blog</a></li>
-      <li><a href="https://github.com/Limekana" target="_blank" rel="noopener">GitHub ↗</a></li>
-    </ul>
-  </nav>
+<section class="section" id="apps" aria-labelledby="apps-title">
+<div class="container">
+<div class="section-head reveal">
+<p class="eyebrow"><b>01</b> The apps</p>
+<h2 class="h2" id="apps-title">Three apps. Use one, or all three with one account.</h2>
+</div>
+<div class="apps-grid reveal">
+<a class="app-card app-card--lead" href="/studydesk" data-spot><span class="spot" aria-hidden="true"></span>
+<div class="top"><img class="app-icon vt-sd" src="/assets/img/icon-studydesk.webp" width="128" height="128" alt=""><span class="flag">Most used</span></div>
+<h3 class="app-name">StudyDesk</h3>
+<p class="app-job">The student planner that tells you what to study next. Deadlines, exams, timetable, grades and a focus timer.</p>
+<p class="app-meta">Android · Windows · Linux · Web</p>
+<span class="sync-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Syncs across Limecore</span>
+<span class="go">Open StudyDesk <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</a>
+<a class="app-card" href="/nexus" data-spot><span class="spot" aria-hidden="true"></span>
+<img class="app-icon vt-ncc" src="/assets/img/icon-nexus.webp" width="128" height="128" alt="">
+<h3 class="app-name">Nexus Command Center</h3>
+<p class="app-job">A life dashboard: money, training, studies and habits in one Life score.</p>
+<p class="app-meta">Android · Windows · Linux · Web</p>
+<span class="sync-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Syncs across Limecore</span>
+<span class="go">Open Nexus <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</a>
+<a class="app-card" href="/limelog" data-spot><span class="spot" aria-hidden="true"></span>
+<img class="app-icon vt-ll" src="/assets/img/icon-limelog.webp" width="128" height="128" alt="">
+<h3 class="app-name">LimeLog</h3>
+<p class="app-job">A workout log for lifting, built around programs with phases.</p>
+<p class="app-meta">Android</p>
+<span class="sync-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> Syncs across Limecore</span>
+<span class="go">Download LimeLog <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+</a>
+</div>
+</div>
+</section>
 
-  <!-- HERO -->
-  <section id="hero">
-    <div class="depth-glow" aria-hidden="true"></div>
-    <div class="scanline"></div>
-    <p class="hero-eyebrow">Est. 2026 · Helsinki</p>
+<section class="section band" aria-labelledby="sync-title">
+<div class="container">
+<div class="section-head reveal">
+<p class="eyebrow"><b>02</b> How they work together</p>
+<h2 class="h2" id="sync-title">Log it once. See it in Nexus.</h2>
+<p class="lead">Each app works on its own. Sign in to the same free Limecore account and they share what matters: a study session in StudyDesk shows up in Nexus under Studies, a set in LimeLog under Fitness.</p>
+</div>
+<figure class="sync reveal" aria-label="Diagram: a study session from StudyDesk and a set from LimeLog both flow into Nexus Command Center.">
+<div class="sync-row">
+<div class="node">
+<div class="node-head"><img src="/assets/img/icon-studydesk.webp" width="128" height="128" alt="">StudyDesk</div>
+<p class="event">Study session<br>Mathematics AA HL · 50 min</p>
+</div>
+<div class="track" aria-hidden="true"><div class="runner"><span class="packet"></span></div></div>
+<div class="node node--hub">
+<div class="node-head"><img src="/assets/img/icon-nexus.webp" width="128" height="128" alt="">Nexus Command Center</div>
+<div class="hub-rows">
+<div class="hub-row hub-row--study"><span><span class="dot"></span>Studies</span><span class="num">5 h 55 min</span></div>
+<div class="hub-row hub-row--fit"><span><span class="dot"></span>Fitness</span><span class="num">18 sets</span></div>
+</div>
+</div>
+<div class="track track--rtl" aria-hidden="true"><div class="runner"><span class="packet"></span></div></div>
+<div class="node">
+<div class="node-head"><img src="/assets/img/icon-limelog.webp" width="128" height="128" alt="">LimeLog</div>
+<p class="event">Set logged<br>Deadlift · 132.5 kg × 4</p>
+</div>
+</div>
+<figcaption class="account-bar"><span><strong>One Limecore account</strong>, free and optional.</span><span>Sync goes through the Limecore server. Without it, your data stays on your device.</span></figcaption>
+</figure>
+</div>
+</section>
 
-    <div class="hero-logo-wrap">
-      <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="1" y="1" width="46" height="46" stroke="#A3E635" stroke-width="1"/>
-        <path d="M12 36V12h4v20h12v4H12z" fill="#A3E635"/>
-        <path d="M30 12h4l-8 12 8 12h-4l-8-12 8-12z" fill="#A3E635" opacity="0.5"/>
-      </svg>
-    </div>
+<section class="section" aria-labelledby="trust-title">
+<div class="container">
+<div class="section-head reveal">
+<p class="eyebrow"><b>03</b> Facts you can check</p>
+<h2 class="h2" id="trust-title">No ads, no investors, open code.</h2>
+</div>
+<div class="facts reveal">
+<div class="stat">
+<p class="value num">2,000+</p>
+<p class="h3">Limecore accounts</p>
+<p class="small">Rounded down, as of December 2026.</p>
+</div>
+<ul class="fact-list">
+<li class="fact"><p class="h3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg> Free, no ads, no trackers</p><p>Every app, every feature you see here. No sign-up needed to start.</p></li>
+<li class="fact"><p class="h3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg> Open source</p><p class="links"><a href="https://github.com/Limecore-Studio/StudyDesk">StudyDesk</a><a href="https://github.com/Limecore-Studio/nexus-command-center">Nexus</a><a href="https://github.com/Limecore-Studio/limelog">LimeLog</a></p></li>
+<li class="fact"><p class="h3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.7 4.73a2 2 0 0 0 2 0L20.7 7"/></svg> On F-Droid</p><p>Built from source by F-Droid, with reproducible builds.</p></li>
+<li class="fact"><p class="h3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg> 10 languages</p><p>English, Finnish, German, French, Spanish, Portuguese, Chinese, Hindi, Indonesian, Arabic.</p></li>
+<li class="fact"><p class="h3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/><path d="M5 12.86a10 10 0 0 1 5.17-2.69"/><path d="M2 8.82a15 15 0 0 1 4.18-2.64"/><path d="M22 8.82a15 15 0 0 0-11.29-3.76"/><path d="m2 2 20 20"/></svg> Works offline</p><p>Your data stays on your device unless you turn on sync.</p></li>
+<li class="fact"><p class="h3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m8 11 4 4 4-4"/><path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/></svg> Export everything</p><p>Download all your data from any app, any time.</p></li>
+<li class="fact"><p class="h3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg> Built without investors</p><p>Nobody to answer to but the people using the apps.</p></li>
+<li class="fact"><p class="h3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> A real community</p><p><a href="https://discord.gg/g8VuB4yXHY">Join the Discord</a> for help, ideas and early builds.</p></li>
+</ul>
+</div>
+</div>
+</section>
 
-    <h1 class="hero-wordmark">Lime<span>core</span></h1>
-    <p class="hero-tagline">A personal OS suite, built in high school.</p>
-    <p class="hero-subline">Three apps that sync to each other over Realtime. Local-first. Open source. Helsinki.</p>
-
-    <div class="hero-actions">
-      <a href="https://nexus.limecore.dev" target="_blank" rel="noopener" class="btn btn-primary">Try Nexus in your browser ↗</a>
-      <button class="btn btn-ghost" onclick="go(event,'projects')">View Projects</button>
-      <a href="https://github.com/Limekana" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
-    </div>
-  </section>
-
-  <!-- 01 / PROJECTS -->
-  <section id="projects">
-    <div class="section-inner">
-      <div class="section-header reveal">
-        <span class="section-label">01 /</span>
-        <h2 class="section-title">Projects</h2>
-        <div class="section-line"></div>
-      </div>
-
-      <!-- Featured: Nexus Command Center -->
-      <div class="featured-wrap reveal">
-        <div class="project-featured">
-          <div class="featured-content">
-            <div class="featured-meta">
-              <span class="project-num">001</span>
-            </div>
-            <div class="featured-title">Nexus Command Center</div>
-            <p class="featured-tagline">A local-first life dashboard. Finance, studies, fitness, and tasks — synchronised across your devices, powered by your own API keys.</p>
-            <p class="featured-blurb">The hub of the suite. Reads workouts from LimeLog and study hours from StudyDesk over Supabase Realtime, plus its own finance, tasks, goals, and reading modules. Dexie + IndexedDB local-first, BYO API keys, biometric unlock, and a cross-module weekly review no single-purpose tracker can produce. On F-Droid for Android, with a full desktop edition in the browser.</p>
-            <div class="chips">
-              <span class="chip">React</span>
-              <span class="chip">TypeScript</span>
-              <span class="chip">Capacitor</span>
-              <span class="chip">Dexie</span>
-              <span class="chip">Supabase</span>
-              <span class="chip">Tailwind</span>
-              <span class="chip">Zustand</span>
-            </div>
-            <div class="featured-footer">
-              <span class="status-badge local">Local-first</span>
-              <div class="card-links">
-                <a href="https://github.com/Limekana/nexus-command-center" target="_blank" rel="noopener" class="project-link" aria-label="Nexus Command Center on GitHub">GitHub ↗</a>
-                <a href="https://f-droid.org/packages/com.limecore.nexus/" target="_blank" rel="noopener" class="project-link fdroid" aria-label="Nexus Command Center on F-Droid">F-Droid ↗</a>
-                <a href="https://nexus.limecore.dev" target="_blank" rel="noopener" class="project-link web" aria-label="Open Nexus Command Center in your browser">Open in browser ↗</a>
-                <!-- TODO: insert F-Droid link / badge when submission is accepted -->
-              </div>
-            </div>
-          </div>
-
-          <!-- Main: 2 large priority screenshots -->
-          <div class="featured-screens-main">
-            <div class="screen-item">
-              <div class="screen-frame">
-                <picture>
-                  <source srcset="Nexus_HQ_Home_Main.webp" type="image/webp"/>
-                  <img class="zoomable" src="Nexus_HQ_Home_Main.png" width="864" height="1870" loading="lazy" decoding="async" alt="Nexus home screen showing today's habits, a work check-in, a life-patterns insight, and budget, GPA, workout and task summaries"/>
-                </picture>
-              </div>
-              <div class="screen-caption">Home</div>
-            </div>
-            <div class="screen-item">
-              <div class="screen-frame">
-                <picture>
-                  <source srcset="Nexus_HQ_Goals_Main.webp" type="image/webp"/>
-                  <img class="zoomable" src="Nexus_HQ_Goals_Main.png" width="864" height="1870" loading="lazy" decoding="async" alt="Nexus goals screen listing tracked goals with progress bars across modules"/>
-                </picture>
-              </div>
-              <div class="screen-caption">Goals</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Thumbnail strip: smaller secondary screenshots -->
-        <div class="featured-thumbs">
-          <div class="screen-item">
-            <div class="screen-frame">
-              <picture>
-                <source srcset="Portfolio.webp" type="image/webp"/>
-                <img class="zoomable" src="Portfolio.png" width="864" height="1870" loading="lazy" decoding="async" alt="Portfolio screen with holdings, allocation donut, and multi-currency totals"/>
-              </picture>
-            </div>
-            <div class="screen-caption">Portfolio</div>
-          </div>
-          <div class="screen-item">
-            <div class="screen-frame">
-              <picture>
-                <source srcset="Weekly_review.webp" type="image/webp"/>
-                <img class="zoomable" src="Weekly_review.png" width="864" height="1870" loading="lazy" decoding="async" alt="Weekly review screen synthesising workouts, study hours, and finance into one recap"/>
-              </picture>
-            </div>
-            <div class="screen-caption">Weekly Review</div>
-          </div>
-          <div class="screen-item">
-            <div class="screen-frame">
-              <picture>
-                <source srcset="What_if.webp" type="image/webp"/>
-                <img class="zoomable" src="What_if.png" width="864" height="1870" loading="lazy" decoding="async" alt="What-if simulator projecting net worth from adjustable contribution and growth assumptions"/>
-              </picture>
-            </div>
-            <div class="screen-caption">What-If</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Main grid: LimeLog, StudyDesk -->
-      <div class="projects-grid">
-
-        <div class="project-card reveal reveal-delay-1">
-          <div class="card-screens">
-            <div class="screen-item">
-              <div class="screen-frame">
-                <picture>
-                  <source srcset="Limelog_Lockin.webp" type="image/webp"/>
-                  <img class="zoomable" src="Limelog_Lockin.png" width="864" height="1870" loading="lazy" decoding="async" alt="Fullscreen workout mode with the current set, target reps, and a persistent rest timer bar"/>
-                </picture>
-              </div>
-              <div class="screen-caption">Lock in</div>
-            </div>
-            <div class="screen-item">
-              <div class="screen-frame">
-                <picture>
-                  <source srcset="Limelog_Phases.webp" type="image/webp"/>
-                  <img class="zoomable" src="Limelog_Phases.png" width="864" height="1870" loading="lazy" decoding="async" alt="Training phase view showing the periodised block schedule and current mesocycle"/>
-                </picture>
-              </div>
-              <div class="screen-caption">Phases</div>
-            </div>
-          </div>
-          <span class="project-num">002</span>
-          <div class="project-name">LimeLog</div>
-          <p class="project-desc">Periodized workout tracker built for competitive athletes. Log sets, track vertical jump, work around injury restrictions, and get phase-aware progression insights. Writes into Nexus Fitness over Realtime. Android only, on F-Droid.</p>
-          <div class="chips">
-            <span class="chip">React</span>
-            <span class="chip">TypeScript</span>
-            <span class="chip">Vite</span>
-            <span class="chip">Zustand</span>
-            <span class="chip">Capacitor</span>
-          </div>
-          <div class="project-footer">
-            <span class="status-badge local">Local-first</span>
-            <div class="card-links">
-              <a href="https://github.com/Limekana/limelog" target="_blank" rel="noopener" class="project-link" aria-label="LimeLog on GitHub">GitHub ↗</a>
-              <a href="https://f-droid.org/packages/com.limecore.workouttracker/" target="_blank" rel="noopener" class="project-link fdroid" aria-label="LimeLog on F-Droid">F-Droid ↗</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="project-card reveal reveal-delay-2">
-          <div class="card-screens">
-            <div class="screen-item">
-              <div class="screen-frame">
-                <picture>
-                  <source srcset="StudyDesk_grades.webp" type="image/webp"/>
-                  <img class="zoomable" src="StudyDesk_grades.png" width="864" height="1870" loading="lazy" decoding="async" alt="Course list with per-subject grades on the IB 1 to 7 scale and a running average"/>
-                </picture>
-              </div>
-              <div class="screen-caption">Grades</div>
-            </div>
-            <div class="screen-item">
-              <div class="screen-frame">
-                <picture>
-                  <source srcset="StudyDesk_Pomodoro.webp" type="image/webp"/>
-                  <img class="zoomable" src="StudyDesk_Pomodoro.png" width="864" height="1870" loading="lazy" decoding="async" alt="Pomodoro timer set to a 25 minute focus block, with duration presets, a Lock In control, and a course picker for logging the session"/>
-                </picture>
-              </div>
-              <div class="screen-caption">Pomodoro</div>
-            </div>
-          </div>
-          <span class="project-num">003</span>
-          <div class="project-name">StudyDesk</div>
-          <p class="project-desc">Study planner for IB (1–7) and US (4.0) grading. Course list, Pomodoro logger, assignment and exam calendar. Writes into Nexus Studies over Realtime — what you log here surfaces in the hub. On F-Droid, plus a desktop edition with month and week grids in the browser.</p>
-          <div class="chips">
-            <span class="chip">React</span>
-            <span class="chip">Capacitor</span>
-            <span class="chip">Supabase</span>
-            <span class="chip">Android</span>
-          </div>
-          <div class="project-footer">
-            <span class="status-badge local">Local-first</span>
-            <div class="card-links">
-              <a href="https://github.com/Limekana/StudyDesk/tree/main" target="_blank" rel="noopener" class="project-link">GitHub ↗</a>
-              <a href="https://f-droid.org/en/packages/com.StudyDesk.app/" target="_blank" rel="noopener" class="project-link fdroid">F-Droid ↗</a>
-              <a href="https://studydesk.limecore.dev" target="_blank" rel="noopener" class="project-link web" aria-label="Open StudyDesk in your browser">Open in browser ↗</a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Outside the suite: standalone apps that don't sync with Nexus -->
-      <details class="app-fold reveal" open>
-        <summary class="side-rail-header app-fold-summary">
-          <span class="side-rail-label">// Outside the suite</span>
-          <div class="section-line"></div>
-          <span class="app-fold-toggle" aria-hidden="true"></span>
-        </summary>
-        <div class="projects-grid projects-grid--standalone">
-          <div class="project-card reveal reveal-delay-1">
-            <div class="card-screens">
-              <div class="screen-item">
-                <div class="screen-frame">
-                  <picture>
-                    <source srcset="Recall_Modes.webp" type="image/webp"/>
-                    <img class="zoomable" src="Recall_Modes.png" width="864" height="1870" loading="lazy" decoding="async" alt="A study set of six cards with its five study modes: Flashcards, Learn, Test, Match, and Block Blast"/>
-                  </picture>
-                </div>
-                <div class="screen-caption">Study modes</div>
-              </div>
-              <div class="screen-item">
-                <div class="screen-frame">
-                  <picture>
-                    <source srcset="Recall_Learn.webp" type="image/webp"/>
-                    <img class="zoomable" src="Recall_Learn.png" width="864" height="1870" loading="lazy" decoding="async" alt="Learn mode asking a multiple-choice question about a card, with four answer options"/>
-                  </picture>
-                </div>
-                <div class="screen-caption">Learn</div>
-              </div>
-            </div>
-            <span class="project-num">004</span>
-            <div class="project-name">Recall</div>
-            <p class="project-desc">Flashcard study app. Build a set by hand or paste one from a spreadsheet, then study it as flashcards, tests, Match or Block Blast. Learn moves from multiple choice to typed recall as a card sticks, and Review schedules what's due. No account, no analytics — sync is opt-in. Runs in the browser and installs offline.</p>
-            <div class="chips">
-              <span class="chip">React</span>
-              <span class="chip">TypeScript</span>
-              <span class="chip">Dexie</span>
-              <span class="chip">Supabase</span>
-              <span class="chip">Capacitor</span>
-            </div>
-            <div class="project-footer">
-              <span class="status-badge local">Local-first</span>
-              <div class="card-links">
-                <a href="https://github.com/Limekana/Recall" target="_blank" rel="noopener" class="project-link" aria-label="Recall on GitHub">GitHub ↗</a>
-                <a href="https://recall.limecore.dev" target="_blank" rel="noopener" class="project-link web" aria-label="Open Recall in your browser">Open in browser ↗</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <!-- Side experiments rail -->
-      <div class="side-rail reveal">
-        <div class="side-rail-header">
-          <span class="side-rail-label">// Side experiments</span>
-          <div class="section-line"></div>
-        </div>
-        <div class="side-rail-items">
-          <div class="side-item">
-            <span class="side-num">x01</span>
-            <div>
-              <div class="side-name">Krata</div>
-              <p class="side-desc">Project-scoped AI command center. Bloomberg terminal for thinking. Structured, fast, no bloat.</p>
-            </div>
-            <span class="side-status">Paused</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- 02 / THE SUITE -->
-  <section id="suite">
-    <div class="section-inner">
-      <div class="section-header reveal">
-        <span class="section-label">02 /</span>
-        <h2 class="section-title">The Suite</h2>
-        <div class="section-line"></div>
-      </div>
-
-      <p class="suite-headline reveal">Three apps, <strong>one data graph.</strong></p>
-
-      <figure class="datagraph-panel reveal reveal-delay-1" id="datagraph">
-        <figcaption class="datagraph-eyebrow">// one data graph</figcaption>
-        <div class="datagraph">
-
-          <!-- Desktop: 880x400 landscape -->
-          <svg class="dg-desktop" viewBox="0 0 880 400" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="dg-title dg-desc">
-            <title id="dg-title">Limecore data graph</title>
-            <desc id="dg-desc">LimeLog and StudyDesk write workout and study data into one shared Supabase project; Nexus Command Center reads from it in about 1.5 seconds.</desc>
-            <defs>
-              <linearGradient id="dgEdge" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="rgba(163,230,53,0.15)"/>
-                <stop offset="1" stop-color="rgba(163,230,53,0.45)"/>
-              </linearGradient>
-              <filter id="dgGlow" x="-60%" y="-60%" width="220%" height="220%">
-                <feGaussianBlur stdDeviation="4" result="b"/>
-                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-              </filter>
-            </defs>
-
-            <!-- edges -->
-            <path id="dg-p1" d="M220,105 C282,105 288,188 350,188" fill="none" stroke="url(#dgEdge)" stroke-width="1.5"/>
-            <path id="dg-p2" d="M220,295 C282,295 288,212 350,212" fill="none" stroke="url(#dgEdge)" stroke-width="1.5"/>
-            <path id="dg-p3" d="M530,200 L660,200" fill="none" stroke="url(#dgEdge)" stroke-width="1.5"/>
-
-            <!-- LimeLog -->
-            <rect x="40" y="60" width="180" height="90" fill="#111" stroke="#242424"/>
-            <text x="58" y="90"  font-family="'Space Mono',monospace" font-size="9"  font-weight="700" letter-spacing="2.3" fill="#A3E635">WRITER</text>
-            <text x="58" y="115" font-family="Oxanium,sans-serif"     font-size="19" font-weight="700" letter-spacing="-0.19" fill="#F5F5F5">LimeLog</text>
-            <text x="58" y="135" font-family="'Space Mono',monospace" font-size="10" letter-spacing="0.6" fill="#737373">workout sets</text>
-
-            <!-- StudyDesk -->
-            <rect x="40" y="250" width="180" height="90" fill="#111" stroke="#242424"/>
-            <text x="58" y="280" font-family="'Space Mono',monospace" font-size="9"  font-weight="700" letter-spacing="2.3" fill="#A3E635">WRITER</text>
-            <text x="58" y="305" font-family="Oxanium,sans-serif"     font-size="19" font-weight="700" letter-spacing="-0.19" fill="#F5F5F5">StudyDesk</text>
-            <text x="58" y="325" font-family="'Space Mono',monospace" font-size="10" letter-spacing="0.6" fill="#737373">grades · sessions</text>
-
-            <!-- Supabase -->
-            <rect x="350" y="155" width="180" height="90" fill="#111" stroke="#242424"/>
-            <text x="368" y="185" font-family="'Space Mono',monospace" font-size="9"  font-weight="700" letter-spacing="2.3" fill="#A3E635">REALTIME</text>
-            <text x="368" y="210" font-family="Oxanium,sans-serif"     font-size="19" font-weight="700" letter-spacing="-0.19" fill="#F5F5F5">Supabase</text>
-            <text x="368" y="230" font-family="'Space Mono',monospace" font-size="10" letter-spacing="0.6" fill="#737373">one project · RLS</text>
-
-            <!-- Nexus (the hub — only node with a lime read) -->
-            <rect x="660" y="155" width="180" height="90" fill="#111" stroke="#A3E635"/>
-            <rect x="660" y="155" width="3" height="90" fill="#A3E635"/>
-            <text x="684" y="185" font-family="'Space Mono',monospace" font-size="9"  font-weight="700" letter-spacing="2.3" fill="#A3E635">HUB · READER</text>
-            <text x="684" y="210" font-family="Oxanium,sans-serif"     font-size="19" font-weight="700" letter-spacing="-0.19" fill="#F5F5F5">Nexus</text>
-            <text x="684" y="230" font-family="'Space Mono',monospace" font-size="10" letter-spacing="0.6" fill="#737373">life score · review</text>
-
-            <!-- latency badge on p3 -->
-            <text x="595" y="188" text-anchor="middle" font-family="'Space Mono',monospace" font-size="10" font-weight="700" letter-spacing="2" fill="#737373">~1.5s</text>
-
-            <!-- footer -->
-            <text x="40" y="380" font-family="'Space Mono',monospace" font-size="10" letter-spacing="1.8" fill="#3A3A3A">// last-write-wins · offline outbox · local-first</text>
-
-            <!-- pulses (decorative; hidden under reduced-motion, paused offscreen) -->
-            <g class="dg-pulses">
-              <circle r="4.5" fill="#A3E635" filter="url(#dgGlow)" opacity="0">
-                <animateMotion dur="2.2s" begin="0s" repeatCount="indefinite"><mpath href="#dg-p1" xlink:href="#dg-p1"/></animateMotion>
-                <animate attributeName="opacity" dur="2.2s" begin="0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.12;0.85;1"/>
-              </circle>
-              <circle r="4.5" fill="#A3E635" filter="url(#dgGlow)" opacity="0">
-                <animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#dg-p2" xlink:href="#dg-p2"/></animateMotion>
-                <animate attributeName="opacity" dur="2.2s" begin="1.1s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.12;0.85;1"/>
-              </circle>
-              <circle r="4.5" fill="#A3E635" filter="url(#dgGlow)" opacity="0">
-                <animateMotion dur="1.6s" begin="0.6s" repeatCount="indefinite"><mpath href="#dg-p3" xlink:href="#dg-p3"/></animateMotion>
-                <animate attributeName="opacity" dur="1.6s" begin="0.6s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.12;0.85;1"/>
-              </circle>
-              <circle r="4.5" fill="#A3E635" filter="url(#dgGlow)" opacity="0">
-                <animateMotion dur="1.6s" begin="1.7s" repeatCount="indefinite"><mpath href="#dg-p3" xlink:href="#dg-p3"/></animateMotion>
-                <animate attributeName="opacity" dur="1.6s" begin="1.7s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.12;0.85;1"/>
-              </circle>
-            </g>
-          </svg>
-
-          <!-- Mobile: 360x620 stacked -->
-          <svg class="dg-mobile" viewBox="0 0 360 620" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-labelledby="dgm-title dgm-desc">
-            <title id="dgm-title">Limecore data graph</title>
-            <desc id="dgm-desc">LimeLog and StudyDesk write workout and study data into one shared Supabase project; Nexus Command Center reads from it in about 1.5 seconds.</desc>
-            <defs>
-              <linearGradient id="dgEdgeM" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="rgba(163,230,53,0.15)"/>
-                <stop offset="1" stop-color="rgba(163,230,53,0.45)"/>
-              </linearGradient>
-            </defs>
-
-            <!-- edges -->
-            <path id="dg-mp1" d="M130,100 C70,180 70,250 150,320" fill="none" stroke="url(#dgEdgeM)" stroke-width="1.5"/>
-            <path id="dg-mp2" d="M210,230 C240,265 240,290 200,320" fill="none" stroke="url(#dgEdgeM)" stroke-width="1.5"/>
-            <path id="dg-mp3" d="M180,400 L180,500" fill="none" stroke="url(#dgEdgeM)" stroke-width="1.5"/>
-
-            <!-- LimeLog -->
-            <rect x="90" y="20" width="180" height="80" fill="#111" stroke="#242424"/>
-            <text x="108" y="48" font-family="'Space Mono',monospace" font-size="9"  font-weight="700" letter-spacing="2.3" fill="#A3E635">WRITER</text>
-            <text x="108" y="72" font-family="Oxanium,sans-serif"     font-size="18" font-weight="700" letter-spacing="-0.18" fill="#F5F5F5">LimeLog</text>
-            <text x="108" y="90" font-family="'Space Mono',monospace" font-size="10" letter-spacing="0.6" fill="#737373">workout sets</text>
-
-            <!-- StudyDesk -->
-            <rect x="90" y="150" width="180" height="80" fill="#111" stroke="#242424"/>
-            <text x="108" y="178" font-family="'Space Mono',monospace" font-size="9"  font-weight="700" letter-spacing="2.3" fill="#A3E635">WRITER</text>
-            <text x="108" y="202" font-family="Oxanium,sans-serif"     font-size="18" font-weight="700" letter-spacing="-0.18" fill="#F5F5F5">StudyDesk</text>
-            <text x="108" y="220" font-family="'Space Mono',monospace" font-size="10" letter-spacing="0.6" fill="#737373">grades · sessions</text>
-
-            <!-- Supabase -->
-            <rect x="90" y="320" width="180" height="80" fill="#111" stroke="#242424"/>
-            <text x="108" y="348" font-family="'Space Mono',monospace" font-size="9"  font-weight="700" letter-spacing="2.3" fill="#A3E635">REALTIME</text>
-            <text x="108" y="372" font-family="Oxanium,sans-serif"     font-size="18" font-weight="700" letter-spacing="-0.18" fill="#F5F5F5">Supabase</text>
-            <text x="108" y="390" font-family="'Space Mono',monospace" font-size="10" letter-spacing="0.6" fill="#737373">one project · RLS</text>
-
-            <!-- Nexus -->
-            <rect x="90" y="500" width="180" height="80" fill="#111" stroke="#A3E635"/>
-            <rect x="90" y="500" width="3" height="80" fill="#A3E635"/>
-            <text x="111" y="528" font-family="'Space Mono',monospace" font-size="9"  font-weight="700" letter-spacing="2.3" fill="#A3E635">HUB · READER</text>
-            <text x="111" y="552" font-family="Oxanium,sans-serif"     font-size="18" font-weight="700" letter-spacing="-0.18" fill="#F5F5F5">Nexus</text>
-            <text x="111" y="570" font-family="'Space Mono',monospace" font-size="10" letter-spacing="0.6" fill="#737373">life score · review</text>
-
-            <!-- latency badge -->
-            <text x="196" y="455" font-family="'Space Mono',monospace" font-size="10" font-weight="700" letter-spacing="2" fill="#737373">~1.5s</text>
-
-            <!-- footer -->
-            <text x="16" y="608" font-family="'Space Mono',monospace" font-size="9" letter-spacing="1" fill="#3A3A3A">// last-write-wins · offline outbox · local-first</text>
-
-            <!-- pulses -->
-            <g class="dg-pulses">
-              <circle r="4.5" fill="#A3E635" opacity="0">
-                <animateMotion dur="2.2s" begin="0s" repeatCount="indefinite"><mpath href="#dg-mp1" xlink:href="#dg-mp1"/></animateMotion>
-                <animate attributeName="opacity" dur="2.2s" begin="0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.12;0.85;1"/>
-              </circle>
-              <circle r="4.5" fill="#A3E635" opacity="0">
-                <animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#dg-mp2" xlink:href="#dg-mp2"/></animateMotion>
-                <animate attributeName="opacity" dur="2.2s" begin="1.1s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.12;0.85;1"/>
-              </circle>
-              <circle r="4.5" fill="#A3E635" opacity="0">
-                <animateMotion dur="1.6s" begin="0.6s" repeatCount="indefinite"><mpath href="#dg-mp3" xlink:href="#dg-mp3"/></animateMotion>
-                <animate attributeName="opacity" dur="1.6s" begin="0.6s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.12;0.85;1"/>
-              </circle>
-              <circle r="4.5" fill="#A3E635" opacity="0">
-                <animateMotion dur="1.6s" begin="1.7s" repeatCount="indefinite"><mpath href="#dg-mp3" xlink:href="#dg-mp3"/></animateMotion>
-                <animate attributeName="opacity" dur="1.6s" begin="1.7s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;0.12;0.85;1"/>
-              </circle>
-            </g>
-          </svg>
-
-        </div>
-      </figure>
-
-      <div class="suite-copy reveal reveal-delay-2">
-        <p>LimeLog logs your set. StudyDesk logs your Pomodoro. Both write into the same Supabase project. <strong>Nexus Command Center</strong> reads — workouts surface in Fitness, study hours surface in Studies, weekly reviews pull from both. Cross-app updates land in <strong>~1.5 seconds</strong> via Realtime, last-write-wins, offline outbox queued.</p>
-        <p>Local-first via Dexie / IndexedDB. Cloud sync over Supabase. End-to-end identity with email/password or Google OAuth. Biometric unlock and PBKDF2-SHA256 PIN with tiered brute-force lockouts on the hub.</p>
-        <p>No third-party data brokers. No subscription. Bring your own API keys for market data. The whole stack costs zero per user beyond what you choose to pay your providers.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 03 / HOW I BUILD -->
-  <section id="build">
-    <div class="section-inner">
-      <div class="section-header reveal">
-        <span class="section-label">03 /</span>
-        <h2 class="section-title">How I build</h2>
-        <div class="section-line"></div>
-      </div>
-
-      <div class="build-layout">
-        <div class="build-sidebar reveal">
-          <div class="build-tag">AI-in-the-loop</div>
-          <div class="build-tag">Local-first</div>
-          <div class="build-tag">TypeScript</div>
-          <div class="build-tag build-tag-muted">Real device, not just emulator</div>
-        </div>
-
-        <div class="reveal reveal-delay-1">
-          <div class="build-copy">
-            <p>Limecore ships fast because most of it is built with AI in the loop. <strong>Claude and Cursor</strong> write a serious share of the code; my job is architecture, taste, and the boring 20% that decides whether a thing is actually shippable.</p>
-            <p>Local-first by default, because cloud-first SaaS is what these apps are reactions against. TypeScript everywhere. Tested on a real Android device, not just emulators. Every release on every app goes through the same security checklist: CSP, secret-detection pre-commit, AndroidManifest hardening, source maps off in production.</p>
-            <p>Build logs and architecture writeups coming soon.</p>
-          </div>
-          <a href="/blog/" class="build-link" aria-label="Blog">Blog ↗<span class="build-link-note">build logs &amp; writeups</span></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 04 / ABOUT -->
-  <section id="about">
-    <div class="section-inner">
-      <div class="section-header reveal">
-        <span class="section-label">04 /</span>
-        <h2 class="section-title">About</h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="about-layout">
-        <div class="about-sidebar">
-          <div class="about-stat reveal reveal-delay-1">
-            <div class="about-stat-val">HEL</div>
-            <div class="about-stat-label">Helsinki, Finland</div>
-          </div>
-          <div class="about-stat reveal reveal-delay-2">
-            <div class="about-stat-val">5</div>
-            <div class="about-stat-label">Projects in flight</div>
-          </div>
-        </div>
-        <div class="reveal">
-          <p class="about-text">
-            Limecore is a one-person studio based in Helsinki, run by a high-school student learning to ship real software in production. Tools that don't exist yet — life dashboards, training systems, study apps, AI infrastructure.
-            <br/><br/>
-            Local-first by default. Secure at rest. Designed for one person at a time, architected for more. Built because the existing options are too slow, too bloated, or too generic — and to learn what real shipping actually takes. Everything ships under <strong>Limecore</strong>.
-          </p>
-          <div class="about-tags">
-            <span class="tag">Android</span>
-            <span class="tag">Local-first</span>
-            <span class="tag">Open source</span>
-            <span class="tag">Life dashboards</span>
-            <span class="tag">AI/LLM</span>
-            <span class="tag">Fitness</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="reveal">
-    <span class="footer-logo">Limecore</span>
-    <div class="footer-links">
-      <a href="/blog/" class="footer-link">Blog</a>
-      <a href="https://github.com/Limekana" target="_blank" rel="noopener" class="footer-link">GitHub ↗</a>
-      <a href="https://x.com/l1m3core" target="_blank" rel="noopener" class="footer-link" aria-label="Limecore on X">X ↗</a>
-      <a href="https://discord.gg/g8VuB4yXHY" target="_blank" rel="noopener" class="footer-link" aria-label="Join the Limecore Discord">Discord ↗</a>
-      <a href="mailto:l1m3core@gmail.com" class="footer-link" aria-label="Email Limecore">Email ↗</a>
-      <a href="/privacy" target="_blank" rel="noopener" class="footer-link">Privacy</a>
-      <a href="https://ko-fi.com/limecorestudio" target="_blank" rel="noopener" class="footer-link" aria-label="Support Limecore on Ko-fi">Ko-fi ↗</a>
-    </div>
-    <span class="footer-meta">Helsinki · 2026</span>
-  </footer>
-
-  <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Image lightbox">
-    <button class="lightbox-close" type="button" aria-label="Close">×</button>
-    <img class="lightbox-img" alt=""/>
-    <div class="lightbox-caption"></div>
-  </div>
-
-  <script>
-    function go(e, id) {
-      if (e) e.preventDefault();
-      const el = document.getElementById(id);
-      if (!el) return;
-      const top = el.getBoundingClientRect().top + window.pageYOffset - 60;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }
-    // SCROLL REVEAL (Phase 2) — one shared observer, once-only.
-    // Positive bottom rootMargin expands the detection box below the viewport so
-    // an element starts moving just BEFORE it scrolls into view; by the time it
-    // reaches reading position it is already settling. Triggering after it is
-    // fully visible is what made the old version read as "spawning in".
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px 12% 0px', threshold: 0 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // DATA GRAPH — gate SMIL pulses to when the panel is in view (battery)
-    (function () {
-      const panel = document.getElementById('datagraph');
-      if (!panel) return;
-      const svgs = panel.querySelectorAll('svg');
-      // Start paused so nothing animates offscreen before first reveal.
-      svgs.forEach(svg => { if (svg.pauseAnimations) svg.pauseAnimations(); });
-      const dgIO = new IntersectionObserver((entries) => {
-        for (const e of entries) {
-          svgs.forEach(svg => {
-            if (!svg.unpauseAnimations) return;
-            if (e.isIntersecting) svg.unpauseAnimations();
-            else svg.pauseAnimations();
-          });
-        }
-      }, { threshold: 0.15 });
-      dgIO.observe(panel);
-    })();
-
-    // LIGHTBOX
-    const lb = document.getElementById('lightbox');
-    const lbImg = lb.querySelector('.lightbox-img');
-    const lbCap = lb.querySelector('.lightbox-caption');
-    const lbClose = lb.querySelector('.lightbox-close');
-
-    function captionFor(img) {
-      const item = img.closest('.screen-item');
-      const cap = item && item.querySelector('.screen-caption');
-      return cap ? cap.textContent.trim() : (img.alt || '');
-    }
-    function openLightbox(img) {
-      // currentSrc is the source the browser actually picked (WebP where supported)
-      lbImg.src = img.currentSrc || img.src;
-      lbImg.alt = img.alt || '';
-      lbCap.textContent = captionFor(img);
-      lb.classList.add('open');
-      lb.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
-    function closeLightbox() {
-      lb.classList.remove('open');
-      lb.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }
-    document.querySelectorAll('img.zoomable').forEach(img => {
-      img.addEventListener('click', e => {
-        e.preventDefault();
-        e.stopPropagation();
-        openLightbox(img);
-      });
-    });
-    lb.addEventListener('click', e => {
-      if (e.target === lb || e.target === lbImg) closeLightbox();
-    });
-    lbClose.addEventListener('click', e => { e.stopPropagation(); closeLightbox(); });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox();
-    });
-  </script>
-
-  <!-- Ko-fi floating support button -->
-  <script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
-  <script>
-    kofiWidgetOverlay.draw('limecorestudio', {
-      'type': 'floating-chat',
-      'floating-chat.donateButton.text': 'Support me',
-      'floating-chat.donateButton.background-color': '#f45d22',
-      'floating-chat.donateButton.text-color': '#fff'
-    });
-  </script>
+<section class="section band" aria-labelledby="maker-title">
+<div class="container">
+<div class="section-head reveal">
+<p class="eyebrow"><b>04</b> Who makes this</p>
+<h2 class="h2" id="maker-title">One student, three apps, a lot of real-device testing.</h2>
+</div>
+<div class="maker reveal">
+<div class="story">
+<p><span class="hang">“</span>I’m a high-school student in Helsinki. I wanted one place to plan my studies, log my training and keep my week in order, without ads or a subscription. Nothing did all of that, so I built it.</p>
+<p>I write the apps with AI in the loop, and I test every release on a real phone before it ships. Students in other countries now plan their week with StudyDesk, which still surprises me.”</p>
+<p class="signature">Emil</p>
+</div>
+<div>
+<h3 class="h3 how-title">How I build</h3>
+<ol class="how">
+<li><strong class="how-t">Offline first</strong><p>Every app works without an account. Sync is a switch you turn on.</p></li>
+<li><strong class="how-t">AI in the loop, me in charge</strong><p>I plan, review and test each change. AI helps me write it faster.</p></li>
+<li><strong class="how-t">Real devices, checkable builds</strong><p>Each release runs on a real phone first, and F-Droid rebuilds it from source.</p></li>
+</ol>
+</div>
+</div>
+<div class="sub-grid reveal">
+<a class="mini-card" href="/blog/vibe-coding-through-high-school/"><p class="meta">Blog</p><h3 class="h3">Vibe coding through high school</h3><p>What AI was good at, what it wasn’t, and what only I could do.</p></a>
+<a class="mini-card" href="/blog/three-apps-became-an-os/"><p class="meta">Blog</p><h3 class="h3">The moment three apps became an OS</h3><p>Why three separate apps ended up sharing one account.</p></a>
+<a class="mini-card" href="https://recall.limecore.dev"><p class="meta">Side project · outside the suite</p><h3 class="h3">Recall</h3><p>A flashcard app for learning anything by repetition.</p></a>
+</div>
+<div class="contact reveal">
+<div><h3 class="h3">Say hi</h3><p class="small">Questions, bugs, school-system requests: email is fastest.</p></div>
+<ul class="contact-list">
+<li><a class="btn-outline" href="mailto:l1m3core@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> l1m3core@gmail.com</a></li>
+<li><a class="btn-outline" href="https://github.com/Limecore-Studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg> GitHub</a></li>
+<li><a class="btn-outline" href="https://discord.gg/g8VuB4yXHY"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Discord</a></li>
+<li><a class="btn-outline" href="https://x.com/l1m3core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M20 4 4 20"/></svg> X <span class="ext">@l1m3core</span></a></li>
+<li><a class="btn-outline" href="https://ko-fi.com/limecorestudio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg> Ko-fi</a></li>
+</ul>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="wordmark" href="/" aria-label="Limecore home">Lime<span>core</span></a><p class="small footer-line">Free, open-source apps from a one-person studio in Helsinki.</p></div><div><h2>Apps</h2><ul><li><a href="/studydesk">StudyDesk</a></li><li><a href="/nexus">Nexus Command Center</a></li><li><a href="/limelog">LimeLog</a></li></ul></div><div><h2>Studio</h2><ul><li><a href="/blog/">Blog</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div><div><h2>Community</h2><ul><li><a href="https://github.com/Limecore-Studio">GitHub</a></li><li><a href="https://discord.gg/g8VuB4yXHY">Discord</a></li><li><a href="https://ko-fi.com/limecorestudio">Ko-fi</a></li></ul></div></div><div class="legal small"><span>© 2026 Limecore · Helsinki, Finland</span><span>No ads or trackers in the apps. Open source.</span></div></div></footer>
+</div>
+<script>
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  for (const c of document.querySelectorAll('[data-spot]')) c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+}
+</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

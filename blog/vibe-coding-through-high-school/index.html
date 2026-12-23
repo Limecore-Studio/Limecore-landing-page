@@ -1,265 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vibe coding through high school — Limecore</title>
-  <meta name="description" content="I'm 16, from Helsinki, and over the past few months I've built three Android apps I now use every day. My actual coding ability when I started was close to zero. Here's what AI was good at, what it wasn't, and what only I could do." />
-  <link rel="canonical" href="https://limecore.dev/blog/vibe-coding-through-high-school" />
-  <meta property="og:title" content="Vibe coding through high school — Limecore" />
-  <meta property="og:description" content="I'm 16, from Helsinki, and over the past few months I've built three Android apps I now use every day. My actual coding ability when I started was close to zero. Here's what AI was good at, what it wasn't, and what only I could do." />
-  <meta property="og:type" content="article" />
-  <meta property="og:url" content="https://limecore.dev/blog/vibe-coding-through-high-school" />
-  <meta property="article:published_time" content="2026-05-20" />
-  <meta property="article:author" content="Limekana" />
-  <meta property="og:site_name" content="Limecore" />
-  <meta property="og:image" content="https://limecore.dev/blog/og-vibe-coding.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Vibe coding through high school" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://limecore.dev/blog/og-vibe-coding.png" />
-  <meta name="twitter:title" content="Vibe coding through high school — Limecore" />
-  <meta name="twitter:description" content="What AI was good at, what it wasn't, and what only I could do — building three Android apps as a 16-year-old in Helsinki." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg:      #0A0A0A;
-      --surface: #111111;
-      --border:  #1A1A1A;
-      --accent:  #A3E635;
-      --text:    #F5F5F5;
-      --muted:   #737373;
-      --soft:    #C2C2C2;
-      --fdisplay: 'Oxanium', sans-serif;
-      --fmono:    'Space Mono', monospace;
-    }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--fdisplay);
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-      display: flex; flex-direction: column;
-    }
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background-image:
-        linear-gradient(rgba(163,230,53,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(163,230,53,0.025) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events: none; z-index: 0;
-    }
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 20px 48px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(10,10,10,0.92);
-      backdrop-filter: blur(12px);
-    }
-    .nav-logo {
-      font-family: var(--fdisplay); font-weight: 800; font-size: 1rem;
-      letter-spacing: 0.25em; text-transform: uppercase;
-      color: var(--accent); text-decoration: none;
-    }
-    .nav-links { display: flex; gap: 32px; list-style: none; }
-    .nav-links a {
-      font-family: var(--fmono); font-size: 0.7rem; letter-spacing: 0.15em;
-      text-transform: uppercase; color: var(--muted); text-decoration: none;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-
-    main { position: relative; z-index: 1; flex: 1; }
-
-    .post-wrap {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 80px 48px 120px;
-    }
-
-    .post-back {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-family: var(--fmono); font-size: 0.62rem; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--muted); text-decoration: none;
-      transition: color 0.2s;
-      margin-bottom: 48px;
-    }
-    .post-back:hover { color: var(--accent); }
-
-    .post-header { margin-bottom: 56px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
-    .post-eyebrow {
-      font-family: var(--fmono); font-size: 0.6rem; letter-spacing: 0.22em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 22px;
-      display: flex; gap: 16px; align-items: center;
-    }
-    .post-eyebrow .dot { width: 4px; height: 4px; background: var(--muted); border-radius: 50%; }
-    .post-eyebrow .date { color: var(--muted); }
-
-    .post-title {
-      font-family: var(--fdisplay); font-weight: 800;
-      font-size: clamp(2rem, 5.5vw, 3rem);
-      letter-spacing: -0.02em; line-height: 1.05;
-      margin-bottom: 24px;
-    }
-    .post-lede {
-      font-family: var(--fdisplay); font-weight: 400;
-      font-size: clamp(0.95rem, 1.8vw, 1.1rem);
-      color: var(--soft); line-height: 1.7;
-    }
-
-    /* POST BODY TYPOGRAPHY */
-    .post-body { font-family: var(--fdisplay); font-weight: 400; color: var(--soft); }
-    .post-body p {
-      font-size: clamp(0.95rem, 1.6vw, 1.05rem);
-      line-height: 1.85;
-      margin-bottom: 22px;
-    }
-    .post-body p:last-child { margin-bottom: 0; }
-
-    .post-body h2 {
-      font-family: var(--fdisplay); font-weight: 700;
-      font-size: clamp(1.3rem, 2.8vw, 1.6rem);
-      letter-spacing: -0.01em; text-transform: none;
-      color: var(--text);
-      margin: 56px 0 22px;
-      padding-top: 28px; border-top: 1px solid var(--border);
-      position: relative;
-    }
-    .post-body h2::before {
-      content: '//';
-      font-family: var(--fmono); font-size: 0.7rem;
-      color: var(--accent); opacity: 0.7;
-      margin-right: 12px; letter-spacing: 0.05em;
-    }
-
-    .post-body a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 3px;
-      transition: opacity 0.2s;
-    }
-    .post-body a:hover { opacity: 0.75; }
-
-    .post-body strong { color: var(--text); font-weight: 700; }
-    .post-body em { color: var(--text); font-style: italic; }
-
-    .post-body code {
-      font-family: var(--fmono); font-size: 0.85em;
-      background: var(--surface); color: var(--accent);
-      padding: 2px 6px; border: 1px solid var(--border);
-    }
-
-    .post-body ul {
-      margin: 16px 0 28px;
-      padding-left: 0;
-      list-style: none;
-    }
-    .post-body ul li {
-      position: relative;
-      padding-left: 22px;
-      margin-bottom: 10px;
-      font-size: clamp(0.9rem, 1.5vw, 1rem);
-      line-height: 1.7;
-    }
-    .post-body ul li::before {
-      content: '';
-      position: absolute; left: 0; top: 0.7em;
-      width: 8px; height: 1px; background: var(--accent);
-    }
-
-    .post-footer {
-      margin-top: 80px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 16px;
-    }
-    .post-footer-meta {
-      font-family: var(--fmono); font-size: 0.6rem; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--muted);
-    }
-    .post-footer-back {
-      font-family: var(--fmono); font-size: 0.65rem; letter-spacing: 0.15em;
-      text-transform: uppercase; color: var(--muted); text-decoration: none;
-      border: 1px solid var(--border); padding: 10px 18px;
-      transition: all 0.2s;
-    }
-    .post-footer-back:hover { border-color: var(--accent); color: var(--accent); }
-
-    footer {
-      position: relative; z-index: 1;
-      border-top: 1px solid var(--border);
-      padding: 32px 48px;
-      display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
-    }
-    .footer-logo { font-family: var(--fdisplay); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); }
-    .footer-meta { font-family: var(--fmono); font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; margin-left: auto; }
-    .footer-links { display: flex; gap: 10px 20px; align-items: center; flex-wrap: wrap; }
-    .footer-link { font-family: var(--fmono); font-size: 0.65rem; color: var(--muted); text-decoration: none; letter-spacing: 0.1em; transition: color 0.2s; }
-    .footer-link:hover { color: var(--accent); }
-    .footer-link-todo { opacity: 0.45; cursor: not-allowed; }
-
-    @media (max-width: 768px) {
-      nav { padding: 16px 24px; }
-      .nav-links { display: none; }
-      .post-wrap { padding: 56px 22px 80px; }
-      .post-back { margin-bottom: 32px; }
-      .post-header { margin-bottom: 40px; padding-bottom: 24px; }
-      .post-body h2 { margin: 40px 0 18px; padding-top: 22px; }
-      footer { padding: 24px; }
-      .footer-meta { margin-left: 0; width: 100%; order: 99; }
-    }
-    ::selection { background: var(--accent); color: #0A0A0A; }
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--border); }
-    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
-  </style>
-  <script defer src="/_vercel/insights/script.js"></script>
-  <script>
-    window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
-  </script>
-  <script defer src="/_vercel/speed-insights/script.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibe coding through high school · Limecore</title>
+<meta name="description" content="I'm 16, from Helsinki, and over the past few months I've built three Android apps I now use every day. My actual coding ability when I started was close to zero. Here's what AI was good at, what it wasn't, and what only I could do.">
+<link rel="canonical" href="https://limecore.dev/blog/vibe-coding-through-high-school">
+<meta name="theme-color" content="#090b08">
+<meta property="og:site_name" content="Limecore">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Vibe coding through high school · Limecore">
+<meta property="og:description" content="I'm 16, from Helsinki, and over the past few months I've built three Android apps I now use every day. My actual coding ability when I started was close to zero. Here's what AI was good at, what it wasn't, and what only I could do.">
+<meta property="og:url" content="https://limecore.dev/blog/vibe-coding-through-high-school">
+<meta property="og:image" content="https://limecore.dev/og/og-blog-vibe-coding.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blog: Vibe coding through high school.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@l1m3core">
+<meta name="twitter:image" content="https://limecore.dev/og/og-blog-vibe-coding.png">
+<meta name="twitter:image:alt" content="Blog: Vibe coding through high school.">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="article:published_time" content="2026-05-20">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Vibe coding through high school", "description": "I'm 16, from Helsinki, and over the past few months I've built three Android apps I now use every day. My actual coding ability when I started was close to zero. Here's what AI was good at, what it wasn't, and what only I could do.", "datePublished": "2026-05-20", "url": "https://limecore.dev/blog/vibe-coding-through-high-school", "mainEntityOfPage": "https://limecore.dev/blog/vibe-coding-through-high-school", "image": "https://limecore.dev/og/og-blog-vibe-coding.png", "inLanguage": "en", "author": {"@type": "Person", "name": "Emil"}, "publisher": {"@type": "Organization", "name": "Limecore", "url": "https://limecore.dev"}}</script>
+<link rel="preload" href="/assets/fonts/oxanium-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body>
-
-  <nav>
-    <a href="/" class="nav-logo">Limecore</a>
-    <ul class="nav-links">
-      <li><a href="/#projects">Projects</a></li>
-      <li><a href="/#suite">The Suite</a></li>
-      <li><a href="/#build">How I build</a></li>
-      <li><a href="/blog/" class="active">Blog</a></li>
-      <li><a href="https://github.com/Limekana" target="_blank" rel="noopener">GitHub ↗</a></li>
-    </ul>
-  </nav>
-
-  <main>
-    <article class="post-wrap">
-      <a href="/blog/" class="post-back">← All posts</a>
-
-      <header class="post-header">
-        <div class="post-eyebrow">
-          <span>001</span>
-          <span class="dot"></span>
-          <span class="date">20/05/2026</span>
-          <span class="dot"></span>
-          <span>10 min read</span>
-        </div>
-        <h1 class="post-title">Vibe coding through high school</h1>
-        <p class="post-lede">I'm 16, from Helsinki, and over the past few months I've built three Android apps I now use every day. My actual coding ability when I started was close to zero. I knew what a function was, vaguely. Everything I've shipped runs on a different kind of skill — prompting, taste, and being stubborn about which features get to stay.</p>
-      </header>
-
-      <div class="post-body">
+<div class="site">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header"><div class="container"><a class="wordmark" href="/" aria-label="Limecore home">Lime<span>core</span></a><nav class="nav" aria-label="Main"><a href="/studydesk">StudyDesk</a><a href="/nexus">Nexus</a><a href="/limelog">LimeLog</a><a href="/blog/" aria-current="page">Blog</a><a class="nav-gh" href="https://github.com/Limecore-Studio">GitHub</a></nav><details class="menu"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg> Menu</summary><nav class="menu-panel" aria-label="Main, compact"><a href="/studydesk">StudyDesk</a><a href="/nexus">Nexus</a><a href="/limelog">LimeLog</a><a href="/blog/" aria-current="page">Blog</a><a href="https://github.com/Limecore-Studio">GitHub</a></nav></details></div></header>
+<main id="main">
+<article>
+<header class="page-head"><div class="container"><a class="btn-quiet back" href="/blog/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> All posts</a><p class="eyebrow"><b>001</b><time datetime="2026-05-20">20 May 2026</time><span aria-hidden="true">·</span><span>10 min read</span></p><h1 class="h1">Vibe coding through high school</h1><p class="lead">I'm 16, from Helsinki, and over the past few months I've built three Android apps I now use every day. My actual coding ability when I started was close to zero. I knew what a function was, vaguely. Everything I've shipped runs on a different kind of skill — prompting, taste, and being stubborn about which features get to stay.</p></div></header>
+<div class="container doc doc--single">
+<div class="prose">
         <p>The three apps are one suite. I call it Limecore Nexus OS.</p>
 
         <p>StudyDesk is a mobile-first study planner on React 19 and Vite 7. The question it's trying to answer isn't "what do I have to do?" but "what do I do right now?" Limelog is a workout tracker for periodized strength programs, React 18 with Zustand. Nexus Command Center is the hub — a dashboard on Dexie and IndexedDB locally, pulling finance, studies, fitness and tasks into one place.</p>
@@ -330,40 +108,16 @@
           <li>StudyDesk: <a href="https://github.com/Limekana/studydesk" target="_blank" rel="noopener">github.com/Limekana/studydesk</a></li>
           <li>Limelog: <a href="https://github.com/Limekana/limelog" target="_blank" rel="noopener">github.com/Limekana/limelog</a></li>
         </ul>
-      </div>
-
-      <div class="post-footer">
-        <span class="post-footer-meta">// Limecore · Helsinki · 20/05/2026</span>
-        <a href="/blog/" class="post-footer-back">← All posts</a>
-      </div>
-    </article>
-  </main>
-
-  <footer>
-    <span class="footer-logo">Limecore</span>
-    <div class="footer-links">
-      <a href="/" class="footer-link">Home</a>
-      <a href="/blog/" class="footer-link">Blog</a>
-      <a href="https://github.com/Limekana" target="_blank" rel="noopener" class="footer-link">GitHub ↗</a>
-      <a href="https://x.com/l1m3core" target="_blank" rel="noopener" class="footer-link" aria-label="Limecore on X">X ↗</a>
-      <a href="https://discord.gg/g8VuB4yXHY" target="_blank" rel="noopener" class="footer-link" aria-label="Join the Limecore Discord">Discord ↗</a>
-      <a href="mailto:l1m3core@gmail.com" class="footer-link" aria-label="Email Limecore">Email ↗</a>
-      <a href="/privacy" target="_blank" rel="noopener" class="footer-link">Privacy</a>
-      <a href="https://ko-fi.com/limecorestudio" target="_blank" rel="noopener" class="footer-link" aria-label="Support Limecore on Ko-fi">Ko-fi ↗</a>
-    </div>
-    <span class="footer-meta">Helsinki · 2026</span>
-  </footer>
-
-
-  <!-- Ko-fi floating support button -->
-  <script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
-  <script>
-    kofiWidgetOverlay.draw('limecorestudio', {
-      'type': 'floating-chat',
-      'floating-chat.donateButton.text': 'Support me',
-      'floating-chat.donateButton.background-color': '#f45d22',
-      'floating-chat.donateButton.text-color': '#fff'
-    });
-  </script>
+      
+<p class="doc-end signed">Emil · Helsinki · <time datetime="2026-05-20">20 May 2026</time></p>
+</div>
+</div>
+</article>
+<section class="section band" aria-labelledby="next-title"><div class="container"><div class="section-head"><p class="eyebrow">Keep reading</p><h2 class="h2 h2--sm" id="next-title">More from Limecore</h2></div><div class="next-grid"><a class="mini-card post-card" href="/blog/three-apps-became-an-os"><p class="meta"><span class="num-id">002</span> · <time datetime="2026-06-23">23 June 2026</time> · 5 min read</p><h3 class="h3">The moment three apps became an OS</h3><p>I was about to log the same workout into two of my own apps. I asked Claude how to bridge them — and it asked me why they were three apps in the first place. The moment a suite became a studio.</p><span class="go">Read the post <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a><a class="mini-card" href="/#apps"><p class="meta">The apps</p><h3 class="h3">StudyDesk, Nexus and LimeLog</h3><p>Three free, open-source apps that share one account. What they do, and where to get them.</p><span class="go">See the apps <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a></div></div></section>
+</main>
+<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="wordmark" href="/" aria-label="Limecore home">Lime<span>core</span></a><p class="small footer-line">Free, open-source apps from a one-person studio in Helsinki.</p></div><div><h2>Apps</h2><ul><li><a href="/studydesk">StudyDesk</a></li><li><a href="/nexus">Nexus Command Center</a></li><li><a href="/limelog">LimeLog</a></li></ul></div><div><h2>Studio</h2><ul><li><a href="/blog/">Blog</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div><div><h2>Community</h2><ul><li><a href="https://github.com/Limecore-Studio">GitHub</a></li><li><a href="https://discord.gg/g8VuB4yXHY">Discord</a></li><li><a href="https://ko-fi.com/limecorestudio">Ko-fi</a></li></ul></div></div><div class="legal small"><span>© 2026 Limecore · Helsinki, Finland</span><span>No ads or trackers in the apps. Open source.</span></div></div></footer>
+</div>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

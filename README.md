@@ -1,6 +1,6 @@
 # Limecore
 
-Independent software studio landing page. Single `index.html`, deployed via Vercel from `Limekana/Limecore-landing-page` on GitHub.
+Independent software studio website: home, one page per app (`/studydesk`, `/nexus`, `/limelog`), the blog, and the legal pages. Deployed via Vercel from `Limecore-Studio/Limecore-landing-page` on GitHub.
 
 ## TODO before HN / Show HN launch
 
@@ -20,5 +20,5 @@ Independent software studio landing page. Single `index.html`, deployed via Verc
 
 - Plain HTML/CSS/JS — no framework, no build step.
 - Hosted via Vercel (static), auto-deploys from `main`.
-- Screenshots in repo root: `Nexus_HQ_*_Main.png` (priority), `Portfolio.png` / `Weekly_review.png` / `What_if.png` (secondary), `Limelog_*.png`, `StudyDesk_*.png`.
-- Lightbox: click any screenshot to enlarge. ESC or click outside to close.
+- One stylesheet, `assets/css/site.css` (design tokens + components); self-hosted fonts in `assets/fonts/` (Oxanium, Space Mono, OFL).
+- Screenshots in `assets/img/` (WebP); Open Graph images in `og/`.
